@@ -1241,6 +1241,7 @@ _:-ms-fullscreen, :root #cinemas.chunks { height: 588px; } /* IE 11 */ }
 }
 
 /* tier names */
+.tierlist .tier .tier-name { background-color: #d3dfff; }
 .tierlist .tier:nth-child(1) .tier-name { background-color: #f3d2ff; }
 .tierlist .tier:nth-child(2) .tier-name { background-color: #ffd1e4; }
 .tierlist .tier:nth-child(3) .tier-name { background-color: #ffd6bc; }
@@ -1249,7 +1250,6 @@ _:-ms-fullscreen, :root #cinemas.chunks { height: 588px; } /* IE 11 */ }
 .tierlist .tier:nth-child(6) .tier-name { background-color: #a6f4ca; }
 .tierlist .tier:nth-child(7) .tier-name { background-color: #8ef4f5; }
 .tierlist .tier:nth-child(8) .tier-name { background-color: #b8e8ff; }
-.tierlist .tier:nth-child(9) .tier-name { background-color: #d3dfff; }
 .tierlist .tier-name {
     border-right: 1px solid #a57100;
     width: 120px;
