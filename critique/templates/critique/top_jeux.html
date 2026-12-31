@@ -2,17 +2,22 @@
 {% load static %}
 
 {% block title %}🏆&nbsp;&nbsp;top jeux vidéo{% endblock %}
+{% block title-after %} {% if year %}{{ year }}{% endif %}{% endblock %}
 {% block meta-description-page %}top jeux vidéo{% endblock %}
 
 {% block content %}
 
-<nav class="navbar filter-navbar {{ year }} digits-filter-navbar">
+<nav class="navbar filter-navbar {% if year %}{{ year }}{% else %}2025{% endif %} digits-filter-navbar">
+    {% for links_attrs_group in links_attrs %}
     <ul>
-        <li><a class="selected" href={% url "top_jeux" %}>197x-{{ endyear }}</a></li>
+        {% for link_attrs in links_attrs_group %}
+        <li><a desc={{ link_attrs.0 }} href={% url "top_jeux" link_attrs.0 %}>{{ link_attrs.1 }}</a></li>
+        {% endfor %}
     </ul>
+    {% endfor %}
 </nav>
 
-<ul id="top_jeux" class="oeuvres-display">
+<ul id="top_jeux" class="oeuvres-display{% if not year %} all_time{% endif %}">
 {% for oeuvre in oeuvres %}
     <li class="oeuvre-display">
         <a href={% url "detail_oeuvre" oeuvre.slug %}>

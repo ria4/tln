@@ -59,6 +59,10 @@ def detail_tag(req, slug, page=1):
         return redirect("top_films")
     elif slug.startswith("top-cine-"):
         return redirect("top_films", year=slug[-4:])
+    elif slug == "top-jeux":
+        return redirect("top_jeux")
+    elif slug.startswith("top-jeux-"):
+        return redirect("top_jeux", year=slug[-4:])
 
     tag = get_object_or_404(OeuvreTag, slug=slug)
     oeuvres_list = Oeuvre.objects.filter(tags=tag)

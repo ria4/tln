@@ -55,6 +55,7 @@ urlpatterns = [
     path('top-films/', views_top.TopFilmsView.as_view(), name='top_films'),
     path('top-films/<int:year>', views_top.TopFilmsView.as_view(), name='top_films'),
     path('top-jeux/', views_top.TopJeuxView.as_view(), name='top_jeux'),
+    path('top-jeux/<int:year>', views_top.TopJeuxView.as_view(), name='top_jeux'),
 
     # tags
     path('listes/', views_collection.list_tags, name='list_tags'),
